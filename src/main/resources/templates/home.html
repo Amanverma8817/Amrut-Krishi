@@ -3,17 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>अमृत कृषि - गाय, भैंस, ट्रैक्टर और खेती का सामान</title>
+    <title>अमृत कृषि - गाय, भैंस, ट्रैक्टर और खेती की जानकारी</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
     <div th:replace="~{fragments/layout :: header}"></div>
 
     <section class="hero">
-        <h1>सही पशु और सही मशीन, सीधे किसान तक</h1>
-        <p>गाय, भैंस, ट्रैक्टर, बोनी मशीन और खेती की पूरी जानकारी, एक ही जगह</p>
-        <a class="btn btn-light" th:href="@{/animals}">जानवर देखें</a>
-        <a class="btn btn-outline" th:href="@{/machinery}">मशीनरी देखें</a>
+        <h1>सही पशु, सही मशीन, सही जानकारी</h1>
+        <p>किसान के लिए एक ही जगह</p>
+        <form class="search-bar" th:action="@{/animals}" method="get">
+            <select name="category">
+                <option value="">सभी जानवर</option>
+                <option value="भैंस">भैंस</option>
+                <option value="गाय">गाय</option>
+                <option value="बकरी">बकरी</option>
+            </select>
+            <button type="submit">खोजें</button>
+        </form>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="chips">
+                <a class="chip" th:href="@{/animals(category='भैंस')}">🐃 भैंस</a>
+                <a class="chip" th:href="@{/animals(category='गाय')}">🐄 गाय</a>
+                <a class="chip" th:href="@{/animals(category='बकरी')}">🐐 बकरी</a>
+                <a class="chip" th:href="@{/machinery}">🚜 ट्रैक्टर</a>
+                <a class="chip" th:href="@{/machinery}">⚙️ बोनी मशीन</a>
+                <a class="chip" th:href="@{/machinery}">🛠️ बखर</a>
+            </div>
+        </div>
     </section>
 
     <section class="section">
@@ -23,17 +43,17 @@
                 <a class="card" th:href="@{/animals}">
                     <div class="icon">🐃</div>
                     <h3>पशु</h3>
-                    <p>गाय, भैंस, बकरी और भी बहुत कुछ</p>
+                    <p>गाय, भैंस, बकरी की जानकारी और कीमत</p>
                 </a>
                 <a class="card" th:href="@{/machinery}">
                     <div class="icon">🚜</div>
                     <h3>ट्रैक्टर और मशीनें</h3>
-                    <p>ट्रैक्टर, बखर, बोनी मशीन</p>
+                    <p>नए और पुराने ट्रैक्टर, खेती के औज़ार</p>
                 </a>
                 <a class="card" th:href="@{/crops}">
                     <div class="icon">🌾</div>
                     <h3>फसल जानकारी</h3>
-                    <p>बुवाई, देखभाल और कटाई की सलाह</p>
+                    <p>बुवाई से कटाई तक की सलाह</p>
                 </a>
             </div>
         </div>
@@ -41,43 +61,35 @@
 
     <section class="section steps">
         <div class="container">
-            <h2>कैसे काम करता है</h2>
+            <h2>किसान के काम की जानकारी</h2>
             <div class="cards">
-                <div class="step" style="text-align:center">
-                    <div class="num">1</div>
-                    <h3>पसंद करें</h3>
-                    <p>फोटो और जानकारी देखकर अपना पशु या मशीन चुनिए</p>
-                </div>
-                <div class="step" style="text-align:center">
-                    <div class="num">2</div>
-                    <h3>बुक करें</h3>
-                    <p>थोड़ा अमाउंट देकर सुरक्षित बुकिंग कीजिए</p>
-                </div>
-                <div class="step" style="text-align:center">
-                    <div class="num">3</div>
-                    <h3>सीधे बात करें</h3>
-                    <p>बुकिंग के बाद सेलर का नंबर मिल जाएगा</p>
-                </div>
+                <div class="card info"><div class="icon">📅</div><h3>फसल कैलेंडर</h3><p>कौन-सी फसल कब बोएँ और कब काटें</p></div>
+                <div class="card info"><div class="icon">🐄</div><h3>पशु देखभाल</h3><p>चारा, टीकाकरण और घरेलू उपाय</p></div>
+                <div class="card info"><div class="icon">🌱</div><h3>जैविक खेती</h3><p>कम खर्च में अच्छी उपज के तरीके</p></div>
+                <div class="card info"><div class="icon">🏛️</div><h3>सरकारी योजनाएँ</h3><p>किसानों के लिए योजनाओं की जानकारी</p></div>
             </div>
         </div>
     </section>
 
     <section class="section">
         <div class="container">
-            <h2>अमृत कृषि क्यों?</h2>
+            <h2>कैसे काम करता है</h2>
             <div class="cards">
-                <div class="card"><div class="icon">✅</div><h3>जाँची हुई जानकारी</h3><p>हर लिस्टिंग हम खुद देखकर डालते हैं</p></div>
-                <div class="card"><div class="icon">🔒</div><h3>सुरक्षित पेमेंट</h3><p>UPI और कार्ड से सीधा, सुरक्षित भुगतान</p></div>
-                <div class="card"><div class="icon">📞</div><h3>सीधी बात</h3><p>सेलर से बिना बिचौलिए के बात</p></div>
+                <div class="step" style="text-align:center"><div class="num">1</div><h3>पसंद करें</h3><p>फोटो और जानकारी देखकर चुनिए</p></div>
+                <div class="step" style="text-align:center"><div class="num">2</div><h3>बुक करें</h3><p>थोड़ा अमाउंट देकर सुरक्षित बुकिंग</p></div>
+                <div class="step" style="text-align:center"><div class="num">3</div><h3>सीधे बात करें</h3><p>बुकिंग के बाद सेलर का नंबर मिलेगा</p></div>
             </div>
         </div>
     </section>
 
     <section class="contact">
         <h2>कुछ पूछना है?</h2>
-        <p>हमें कॉल या व्हाट्सऐप करें: <a href="tel:+918770621749">+91 7974112923</a></p>
+        <p>कॉल करें: <a href="tel:+918770621749">+91 7974112923</a></p>
     </section>
+
+    <a class="whatsapp" href="https://wa.me/918770621749" target="_blank">💬 व्हाट्सऐप</a>
 
     <div th:replace="~{fragments/layout :: footer}"></div>
 </body>
 </html>
+

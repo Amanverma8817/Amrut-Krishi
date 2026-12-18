@@ -1,4 +1,38 @@
-.hero { padding: 64px 16px; background: linear-gradient(135deg, #2e7d32 0%, #0b5394 100%); }
+:root {
+    --blue: #0b5394;
+    --blue-dark: #073763;
+    --green: #2e7d32;
+    --green-light: #e8f5e9;
+    --wheat: #f3e3b3;
+    --bg: #f4f8f2;
+    --text: #222;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Noto Sans Devanagari", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container { max-width: 1100px; margin: auto; padding: 16px; }
+
+.site-header { background: var(--blue); color: #fff; }
+.site-header .container {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+}
+.logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; margin-right: auto; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.site-header nav a { color: #fff; text-decoration: none; padding: 4px 0; }
+.site-header nav a:hover { text-decoration: underline; }
+
+.hero {
+    color: #fff; text-align: center; padding: 64px 16px;
+    background: linear-gradient(135deg, #2e7d32 0%, #0b5394 100%);
+}
 .hero h1 { font-size: 2rem; margin: 0 0 8px; }
 .hero p { font-size: 1.1rem; margin: 0 0 24px; opacity: .95; }
 
@@ -33,4 +67,65 @@
 .contact { background: var(--blue); color: #fff; text-align: center; padding: 32px 16px; }
 .contact a { color: var(--wheat); }
 
+.site-footer { background: var(--blue-dark); color: #fff; text-align: center; padding: 16px; margin-top: 32px; font-size: .9rem; }
+
 @media (min-width: 720px) { .hero h1 { font-size: 2.8rem; } }
+
+
+.hero {
+    padding: 48px 16px;
+    background: linear-gradient(rgba(7,55,99,.65), rgba(46,125,50,.65)), url('/images/hero.jpg') center/cover no-repeat, #2e7d32;
+}
+
+.search-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    max-width: 640px; margin: 24px auto 0;
+}
+.search-bar select, .search-bar button {
+    padding: 12px 14px; border-radius: 8px; border: 0; font: inherit;
+}
+.search-bar select { flex: 1 1 200px; }
+.search-bar button { background: var(--wheat); color: var(--blue-dark); font-weight: 700; cursor: pointer; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.chip {
+    background: #fff; border: 1px solid #cfe0cc; color: var(--blue-dark);
+    padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 600;
+}
+.chip:hover { background: var(--green-light); }
+
+.info { text-align: left; }
+.info h3 { color: var(--green); }
+
+.whatsapp {
+    position: fixed; right: 16px; bottom: 16px; z-index: 10;
+    background: #25d366; color: #fff; text-decoration: none;
+    padding: 12px 18px; border-radius: 999px; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+}
+
+.hero {
+    aspect-ratio: 16 / 5;
+    min-height: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        linear-gradient(rgba(7,55,99,.45), rgba(46,125,50,.45)),
+        url('/images/hero.jpg') center / cover no-repeat,
+        #2e7d32;
+}
+.hero h1 { font-size: 1.4rem; margin: 0 0 4px; }
+.hero p { font-size: .95rem; margin: 0 0 8px; }
+.search-bar { margin-top: 8px; }
+.search-bar select, .search-bar button { padding: 8px 12px; }
+
+@media (min-width: 720px) {
+    .hero h1 { font-size: 2.2rem; }
+    .hero p { font-size: 1.1rem; }
+}
+
+@media (max-width: 600px) {
+    .hero { aspect-ratio: auto; min-height: 320px; }
+}

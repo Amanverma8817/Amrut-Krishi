@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="hi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>जानवर - अमृत कृषि</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <section class="section">
+        <div class="container">
+            <h2>जानवर</h2>
+
+            <p style="text-align:center">
+                <a class="btn btn-light" th:href="@{/animals}">सभी</a>
+                <a class="btn btn-light" th:href="@{/animals(category='भैंस')}">भैंस</a>
+                <a class="btn btn-light" th:href="@{/animals(category='गाय')}">गाय</a>
+                <a class="btn btn-light" th:href="@{/animals(category='बकरी')}">बकरी</a>
+            </p>
+
+            <p th:if="${#lists.isEmpty(animals)}" style="text-align:center">
+                अभी कोई जानवर नहीं जुड़ा है।
+            </p>
+
+            <div class="cards">
+                <div class="card" th:each="a : ${animals}">
+                    <div class="icon">🐃</div>
+                    <h3 th:text="${a.name}">नाम</h3>
+                    <p th:text="${a.breed}">नस्ल</p>
+                    <p><b th:text="'₹ ' + ${#numbers.formatInteger(a.price, 3, 'COMMA')}">कीमत</b></p>
+                    <p th:text="${a.location}">जगह</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
