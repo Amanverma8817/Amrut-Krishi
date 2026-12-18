@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header th:fragment="header" class="site-header">
+    <div class="container">
+        <a class="logo" th:href="@{/}">🌾 अमृत कृषि</a>
+        <nav>
+            <a th:href="@{/}">होम</a>
+            <a th:href="@{/animals}">जानवर</a>
+            <a th:href="@{/machinery}">मशीनरी</a>
+            <a th:href="@{/crops}">फसल जानकारी</a>
+            <a th:href="@{/login}">लॉगिन</a>
+        </nav>
+    </div>
+</header>
+
+<footer th:fragment="footer" class="site-footer">
+    <p>© अमृत कृषि</p>
+</footer>
+
+</body>
+</html>
