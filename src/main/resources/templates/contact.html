@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="hi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>संपर्क करें - अमृत कृषि</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .legal { max-width: 800px; margin: auto; background: #fff; border: 1px solid #dfe7da; border-radius: 12px; padding: 20px; }
+        .legal h3 { color: var(--blue-dark); margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <section class="section">
+        <div class="container">
+            <h2>संपर्क करें</h2>
+            <div class="legal">
+                <h3>अमृत कृषि</h3>
+                <p>पशु, ट्रैक्टर और कृषि उपकरण बेचने वालों की जानकारी दिखाने वाला मंच।</p>
+
+                <h3>फ़ोन / व्हाट्सऐप</h3>
+                <p><a href="tel:+91 8770621749">+91 8770621749</a></p>
+
+                <h3>ईमेल</h3>
+                <p><a href="mailto:amanmandloi591@gmail.com">amanmandloi591@gmail.com</a></p>
+
+                <h3>पता</h3>
+                <p>सीहोर, मध्य प्रदेश, भारत</p>
+
+                <h3>समय</h3>
+                <p>सुबह 10 बजे से शाम 6 बजे तक</p>
+
+                <p>रिफंड या भुगतान की दिक्कत के लिए अपना ईमेल और भुगतान नंबर साथ में बताइए। <a th:href="@{/refund}">रिफंड पॉलिसी</a> और <a th:href="@{/privacy}">प्राइवेसी पॉलिसी</a> भी देखिए।</p>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
