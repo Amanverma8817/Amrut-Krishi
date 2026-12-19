@@ -1,14 +1,8 @@
 package com.example.demowq.controller;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
-import java.util.Set;
-import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,43 +15,30 @@ import org.springframework.web.multipart.MultipartFile;
 import com.example.demowq.model.Machinery;
 import com.example.demowq.repository.AnimalRepository;
 import com.example.demowq.repository.MachineryRepository;
+import com.example.demowq.service.ImageService;
 
 @Controller
 public class AdminMachineryController {
 
-    private static final Set<String> ALLOWED = Set.of("jpg", "jpeg", "png", "webp");
     private static final String TRACTOR = "ट्रैक्टर";
     private static final List<String> IMPLEMENT_CATEGORIES = List.of("बोनी मशीन", "बखर", "अन्य औज़ार");
 
     private final MachineryRepository machineryRepository;
     private final AnimalRepository animalRepository;
+    private final ImageService imageService;
 
-    @Value("${app.upload-dir}")
-    private String uploadDir;
-
-    public AdminMachineryController(MachineryRepository machineryRepository, AnimalRepository animalRepository) {
+    public AdminMachineryController(MachineryRepository machineryRepository,
+                                    AnimalRepository animalRepository,
+                                    ImageService imageService) {
         this.machineryRepository = machineryRepository;
         this.animalRepository = animalRepository;
-    }
-
-    private String savePhoto(MultipartFile photo) throws IOException {
-        if (photo == null || photo.isEmpty()) return null;
-        String original = photo.getOriginalFilename() == null ? "" : photo.getOriginalFilename();
-        int dot = original.lastIndexOf('.');
-        String ext = dot >= 0 ? original.substring(dot + 1).toLowerCase() : "";
-        if (!ALLOWED.contains(ext)) return null;
-        Path dir = Paths.get(uploadDir).toAbsolutePath();
-        Files.createDirectories(dir);
-        String fileName = UUID.randomUUID() + "." + ext;
-        Files.copy(photo.getInputStream(), dir.resolve(fileName));
-        return "/uploads/" + fileName;
+        this.imageService = imageService;
     }
 
     private String backTo(String category) {
         return TRACTOR.equals(category) ? "redirect:/admin/tractors" : "redirect:/admin/implements";
     }
 
-    // एडमिन का होम: तीन कार्ड
     @GetMapping("/admin")
     public String dashboard(Model model) {
         model.addAttribute("animalCount", animalRepository.count());
@@ -107,7 +88,7 @@ public class AdminMachineryController {
     public String save(@ModelAttribute Machinery machinery,
                        @RequestParam("photo") MultipartFile photo) throws IOException {
 
-        String newUrl = savePhoto(photo);
+        String newUrl = imageService.save(photo);
 
         if (machinery.getId() != null) {
             Machinery old = machineryRepository.findById(machinery.getId()).orElseThrow();
