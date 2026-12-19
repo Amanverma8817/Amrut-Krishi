@@ -13,6 +13,7 @@
         }
         .form-box button { margin-top: 16px; width: 100%; padding: 12px; border: 0; border-radius: 8px;
             background: var(--green); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
+        .form-box .sec { margin-top: 20px; padding-top: 8px; border-top: 2px dashed #cfe0cc; color: var(--blue-dark); font-weight: 700; }
     </style>
 </head>
 <body>
@@ -67,6 +68,14 @@
                 <label>जानकारी</label>
                 <textarea rows="3" th:field="*{description}"></textarea>
 
+                <div class="sec">सेलर की जानकारी (ग्राहक को सिर्फ़ अनलॉक के बाद दिखेगी)</div>
+
+                <label>सेलर का नाम</label>
+                <input type="text" th:field="*{sellerName}" maxlength="80">
+
+                <label>सेलर का मोबाइल नंबर</label>
+                <input type="tel" th:field="*{sellerPhone}" maxlength="10" pattern="\d{10}" placeholder="10 अंक">
+
                 <button type="submit" th:text="${editing} ? 'सेव करें' : 'जोड़ें'">जोड़ें</button>
             </form>
         </div>
@@ -74,3 +83,4 @@
 
     <div th:replace="~{fragments/layout :: footer}"></div>
 </body>
+</html>

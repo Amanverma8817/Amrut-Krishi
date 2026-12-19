@@ -14,13 +14,13 @@ public class Machinery {
     private Long id;
 
     private String name;
-    private String category;       // ट्रैक्टर / बोनी मशीन / बखर / अन्य औज़ार
+    private String category;
     private String brand;
     private String model;
     private Integer year;
-    private Integer hp;            // सिर्फ़ ट्रैक्टर के लिए
-    private Integer hoursUsed;     // सिर्फ़ ट्रैक्टर के लिए
-    private String itemCondition;  // नया / पुराना
+    private Integer hp;
+    private Integer hoursUsed;
+    private String itemCondition;
     private Integer price;
     private Integer mrp;
     private String location;
@@ -30,6 +30,9 @@ public class Machinery {
 
     private String imageUrl;
     private boolean sold = false;
+
+    private String sellerName;
+    private String sellerPhone;
 
     public Integer getDiscount() {
         if (mrp != null && price != null && mrp > price) {
@@ -68,4 +71,8 @@ public class Machinery {
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
     public boolean isSold() { return sold; }
     public void setSold(boolean sold) { this.sold = sold; }
+    public String getSellerName() { return sellerName; }
+    public void setSellerName(String sellerName) { this.sellerName = sellerName; }
+    public String getSellerPhone() { return sellerPhone; }
+    public void setSellerPhone(String sellerPhone) { this.sellerPhone = sellerPhone; }
 }

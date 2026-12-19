@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="payButton(type, id)">
+    <p>आपके मुफ़्त अनलॉक पूरे हो गए। आगे हर सेलर का नंबर ₹50 में मिलेगा।</p>
+    <button type="button" id="payBtn" th:attr="data-type=${type},data-id=${id}">₹50 देकर देखें</button>
+    <p id="payMsg" class="note" style="color:#c62828"></p>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script th:inline="javascript">
+        (function () {
+            var btn = document.getElementById('payBtn');
+            var msg = document.getElementById('payMsg');
+            var csrfToken = /*[[${_csrf.token}]]*/ '';
+            var csrfHeader = /*[[${_csrf.headerName}]]*/ 'X-CSRF-TOKEN';
+
+            function post(url, data) {
+                var headers = { 'Content-Type': 'application/json' };
+                headers[csrfHeader] = csrfToken;
+                return fetch(url, { method: 'POST', headers: headers, body: data ? JSON.stringify(data) : null });
+            }
+
+            btn.addEventListener('click', function () {
+                var type = btn.getAttribute('data-type');
+                var id = btn.getAttribute('data-id');
+                msg.textContent = '';
+                btn.disabled = true;
+
+                post('/pay/order/' + type + '/' + id).then(function (r) {
+                    return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+                }).then(function (res) {
+                    if (!res.ok) {
+                        msg.textContent = res.j.error || 'कुछ गड़बड़ हुई, दोबारा कोशिश कीजिए।';
+                        btn.disabled = false;
+                        return;
+                    }
+                    var rzp = new Razorpay({
+                        key: res.j.keyId,
+                        amount: res.j.amount,
+                        currency: 'INR',
+                        name: 'अमृत कृषि',
+                        description: 'सेलर की जानकारी',
+                        order_id: res.j.orderId,
+                        handler: function (resp) {
+                            post('/pay/verify/' + type + '/' + id, {
+                                orderId: resp.razorpay_order_id,
+                                paymentId: resp.razorpay_payment_id,
+                                signature: resp.razorpay_signature
+                            }).then(function (r) { return r.json(); }).then(function (j) {
+                                if (j.ok) { window.location.reload(); }
+                                else { msg.textContent = 'भुगतान की पुष्टि नहीं हो पाई। हमसे संपर्क कीजिए।'; btn.disabled = false; }
+                            });
+                        },
+                        modal: { ondismiss: function () { btn.disabled = false; } }
+                    });
+                    rzp.open();
+                }).catch(function () {
+                    msg.textContent = 'नेटवर्क की दिक्कत है, दोबारा कोशिश कीजिए।';
+                    btn.disabled = false;
+                });
+            });
+        })();
+    </script>
+</div>
+
+</body>
+</html>

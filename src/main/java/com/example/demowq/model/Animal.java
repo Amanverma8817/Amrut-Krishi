@@ -32,6 +32,9 @@ public class Animal {
 
     private boolean sold = false;
 
+    private String sellerName;
+    private String sellerPhone;
+
     public Integer getDiscount() {
         if (mrp != null && price != null && mrp > price) {
             return mrp - price;
@@ -69,4 +72,8 @@ public class Animal {
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
     public boolean isSold() { return sold; }
     public void setSold(boolean sold) { this.sold = sold; }
+    public String getSellerName() { return sellerName; }
+    public void setSellerName(String sellerName) { this.sellerName = sellerName; }
+    public String getSellerPhone() { return sellerPhone; }
+    public void setSellerPhone(String sellerPhone) { this.sellerPhone = sellerPhone; }
 }

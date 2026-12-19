@@ -18,6 +18,12 @@
         .specs { width: 100%; border-collapse: collapse; margin-top: 12px; }
         .specs td { padding: 8px 4px; border-bottom: 1px solid #eee; }
         .specs td:first-child { color: #555; width: 45%; }
+        .seller-box { margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--green-light); border: 1px solid #cfe0cc; }
+        .seller-box h3 { margin: 0 0 8px; color: var(--blue-dark); }
+        .seller-box .note { font-size: .85rem; color: #555; }
+        .seller-box button { border: 0; padding: 12px 18px; border-radius: 8px; background: var(--green); color: #fff;
+            font: inherit; font-weight: 700; cursor: pointer; }
+        .seller-box button[disabled] { background: #9aa; cursor: not-allowed; }
     </style>
 </head>
 <body>
@@ -56,7 +62,34 @@
 
                     <p th:if="${m.description != null and !#strings.isEmpty(m.description)}" th:text="${m.description}"></p>
 
-                    <p style="margin-top:16px"><b>सेलर का नंबर:</b> 🔒 बुकिंग के बाद दिखेगा</p>
+                    <div class="seller-box">
+                        <h3>सेलर की जानकारी</h3>
+
+                        <div th:if="${unlocked}">
+                            <p><b>नाम:</b> <span th:text="${m.sellerName}"></span></p>
+                            <p th:if="${m.sellerPhone != null and !#strings.isEmpty(m.sellerPhone)}">
+                                <b>मोबाइल:</b> <a th:href="'tel:' + ${m.sellerPhone}" th:text="${m.sellerPhone}"></a>
+                            </p>
+                            <p class="note">सौदा सीधे सेलर से तय कीजिए। मशीन को खुद देखकर और कागज़ात जाँचकर ही भुगतान कीजिए। अमृत कृषि सिर्फ़ मध्यस्थ है।</p>
+                        </div>
+
+                        <div th:unless="${unlocked}">
+                            <p>🔒 सेलर का नाम और नंबर अनलॉक करने पर दिखेगा।</p>
+
+                            <div th:if="${!loggedIn}">
+                                <a class="btn btn-light" th:href="@{/login}">लॉगिन करके देखें</a>
+                                <a th:href="@{/register}">अकाउंट बनाइए</a>
+                            </div>
+
+                            <form th:if="${loggedIn and freeLeft > 0}" th:action="@{/unlock/machinery/{id}(id=${m.id})}" method="post">
+                                <button type="submit" th:text="'मुफ़्त में देखें (' + ${freeLeft} + ' बचे)'">मुफ़्त में देखें</button>
+                            </form>
+
+							<div th:if="${loggedIn and freeLeft <= 0}">
+							    <div th:replace="~{fragments/pay-button :: payButton('machinery', ${m.id})}"></div>
+							</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

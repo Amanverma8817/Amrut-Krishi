@@ -22,6 +22,8 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/unlock/**").authenticated()
+                .requestMatchers("/pay/**").authenticated()
                 .anyRequest().permitAll())
             .formLogin(form -> form
                 .loginPage("/login")
@@ -31,6 +33,9 @@ public class SecurityConfig {
                     response.sendRedirect(request.getContextPath() + (admin ? "/admin" : "/"));
                 })
                 .permitAll())
+            .exceptionHandling(ex -> ex
+                .authenticationEntryPoint((request, response, e) ->
+                    response.sendRedirect(request.getContextPath() + "/login")))
             .logout(logout -> logout
                 .logoutSuccessUrl("/")
                 .permitAll());

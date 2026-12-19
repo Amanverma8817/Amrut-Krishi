@@ -3,36 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${a.name} + ' - अमृत कृषि'">जानवर की जानकारी - अमृत कृषि</title>
+    <title>जानवर की जानकारी - अमृत कृषि</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <style>
         .detail { display: grid; gap: 20px; grid-template-columns: 1fr; }
         @media (min-width: 720px) { .detail { grid-template-columns: 1fr 1fr; } }
-
-        .detail .photo { position: relative; background: var(--green-light); border: 1px solid #dfe7da; border-radius: 12px;
-            min-height: 280px; display: flex; align-items: center; justify-content: center; font-size: 6rem; overflow: hidden; }
-        .detail .photo img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
-        .badge { position: absolute; top: 12px; left: 12px; z-index: 2; background: var(--blue); color: #fff;
-            padding: 4px 12px; border-radius: 999px; font-size: .9rem; font-weight: 600; }
-        .badge-sold { left: auto; right: 12px; background: #c62828; }
-
+        .detail .photo { background: #fff; border: 1px solid #dfe7da; border-radius: 12px; min-height: 260px;
+            display: flex; align-items: center; justify-content: center; font-size: 5rem; overflow: hidden; }
+        .detail .photo img { width: 100%; height: 100%; object-fit: cover; }
         .detail .box { background: #fff; border: 1px solid #dfe7da; border-radius: 12px; padding: 20px; }
         .price { font-size: 1.8rem; font-weight: 700; color: var(--green); }
         .mrp { text-decoration: line-through; color: #888; margin-left: 8px; }
         .off { display: inline-block; background: #fff3cd; color: #7a5b00; padding: 2px 10px; border-radius: 999px; font-weight: 600; }
-
-        .sec-title { margin: 18px 0 4px; font-size: 1rem; color: var(--blue); border-bottom: 2px solid var(--green-light); padding-bottom: 4px; }
-        .specs { width: 100%; border-collapse: collapse; }
+        .specs { width: 100%; border-collapse: collapse; margin-top: 12px; }
         .specs td { padding: 8px 4px; border-bottom: 1px solid #eee; }
         .specs td:first-child { color: #555; width: 45%; }
-
-        .about { margin-top: 20px; background: #fff; border: 1px solid #dfe7da; border-radius: 12px; padding: 20px; }
-        .about h3 { margin-top: 0; color: var(--blue); }
-
-        .contact-box { margin-top: 16px; background: var(--green-light); border-radius: 10px; padding: 14px; }
-        .book-btn { display: block; width: 100%; margin-top: 10px; padding: 12px; border: 0; border-radius: 8px;
-            background: var(--green); color: #fff; font: inherit; font-weight: 700; font-size: 1rem; }
-        .book-btn[disabled] { background: #9aa89a; cursor: not-allowed; }
+        .seller-box { margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--green-light); border: 1px solid #cfe0cc; }
+        .seller-box h3 { margin: 0 0 8px; color: var(--blue-dark); }
+        .seller-box .note { font-size: .85rem; color: #555; }
+        .seller-box button { border: 0; padding: 12px 18px; border-radius: 8px; background: var(--green); color: #fff;
+            font: inherit; font-weight: 700; cursor: pointer; }
+        .seller-box button[disabled] { background: #9aa; cursor: not-allowed; }
     </style>
 </head>
 <body>
@@ -41,20 +32,15 @@
     <section class="section">
         <div class="container">
             <p><a th:href="@{/animals}">← सभी जानवर</a></p>
-
             <div class="detail">
                 <div class="photo">
-                    <span class="badge" th:text="${a.category}">कैटेगरी</span>
-                    <span class="badge badge-sold" th:if="${a.sold}">बिक गई</span>
-
                     <img th:if="${a.imageUrl != null and !#strings.isEmpty(a.imageUrl)}" th:src="${a.imageUrl}" alt="फोटो">
                     <span th:unless="${a.imageUrl != null and !#strings.isEmpty(a.imageUrl)}"
                           th:text="${a.category == 'गाय'} ? '🐄' : (${a.category == 'बकरी'} ? '🐐' : '🐃')">🐃</span>
                 </div>
 
                 <div class="box">
-                    <h2 style="text-align:left; margin-bottom:8px" th:text="${a.name}">नाम</h2>
-
+                    <h2 style="text-align:left" th:text="${a.name}">नाम</h2>
                     <div>
                         <span class="price" th:text="'₹ ' + ${#numbers.formatInteger(a.price, 3, 'COMMA')}">कीमत</span>
                         <span class="mrp" th:if="${a.discount != null}" th:text="'₹ ' + ${#numbers.formatInteger(a.mrp, 3, 'COMMA')}"></span>
@@ -63,40 +49,48 @@
                         <span class="off" th:text="'₹ ' + ${#numbers.formatInteger(a.discount, 3, 'COMMA')} + ' की छूट'"></span>
                     </p>
 
-                    <h4 class="sec-title">बुनियादी जानकारी</h4>
                     <table class="specs">
                         <tr><td>कैटेगरी</td><td th:text="${a.category}"></td></tr>
-                        <tr th:if="${a.breed != null and !#strings.isEmpty(a.breed)}"><td>नस्ल</td><td th:text="${a.breed}"></td></tr>
+                        <tr><td>नस्ल</td><td th:text="${a.breed}"></td></tr>
                         <tr th:if="${a.age != null}"><td>उम्र</td><td th:text="${a.age} + ' साल'"></td></tr>
-                        <tr th:if="${a.location != null and !#strings.isEmpty(a.location)}"><td>जगह</td><td th:text="${a.location}"></td></tr>
+                        <tr th:if="${a.milkPerDay != null}"><td>दूध (प्रति दिन)</td><td th:text="${a.milkPerDay} + ' लीटर'"></td></tr>
+                        <tr th:if="${a.feed != null and !#strings.isEmpty(a.feed)}"><td>खुराक</td><td th:text="${a.feed}"></td></tr>
+                        <tr th:if="${a.calf != null and !#strings.isEmpty(a.calf)}"><td>बछड़ा/बच्चा</td><td th:text="${a.calf}"></td></tr>
+                        <tr th:if="${a.vaccination != null and !#strings.isEmpty(a.vaccination)}"><td>टीकाकरण</td><td th:text="${a.vaccination}"></td></tr>
+                        <tr><td>जगह</td><td th:text="${a.location}"></td></tr>
                     </table>
 
-                    <div th:if="${a.milkPerDay != null or (a.feed != null and !#strings.isEmpty(a.feed)) or (a.calf != null and !#strings.isEmpty(a.calf))}">
-                        <h4 class="sec-title">दूध और खुराक</h4>
-                        <table class="specs">
-                            <tr th:if="${a.milkPerDay != null}"><td>दूध (प्रति दिन)</td><td th:text="${a.milkPerDay} + ' लीटर'"></td></tr>
-                            <tr th:if="${a.feed != null and !#strings.isEmpty(a.feed)}"><td>खुराक</td><td th:text="${a.feed}"></td></tr>
-                            <tr th:if="${a.calf != null and !#strings.isEmpty(a.calf)}"><td>बछड़ा/बच्चा</td><td th:text="${a.calf}"></td></tr>
-                        </table>
-                    </div>
+                    <p th:if="${a.description != null and !#strings.isEmpty(a.description)}" th:text="${a.description}"></p>
 
-                    <div th:if="${a.vaccination != null and !#strings.isEmpty(a.vaccination)}">
-                        <h4 class="sec-title">सेहत</h4>
-                        <table class="specs">
-                            <tr><td>टीकाकरण</td><td th:text="${a.vaccination}"></td></tr>
-                        </table>
-                    </div>
+                    <div class="seller-box">
+                        <h3>सेलर की जानकारी</h3>
 
-                    <div class="contact-box">
-                        <b>सेलर का नंबर:</b> 🔒 बुकिंग के बाद दिखेगा
-                        <button class="book-btn" type="button" disabled>बुकिंग करें (जल्द शुरू होगा)</button>
+                        <div th:if="${unlocked}">
+                            <p><b>नाम:</b> <span th:text="${a.sellerName}"></span></p>
+                            <p th:if="${a.sellerPhone != null and !#strings.isEmpty(a.sellerPhone)}">
+                                <b>मोबाइल:</b> <a th:href="'tel:' + ${a.sellerPhone}" th:text="${a.sellerPhone}"></a>
+                            </p>
+                            <p class="note">सौदा सीधे सेलर से तय कीजिए। पशु को खुद देखकर और कागज़ात जाँचकर ही भुगतान कीजिए। अमृत कृषि सिर्फ़ मध्यस्थ है।</p>
+                        </div>
+
+                        <div th:unless="${unlocked}">
+                            <p>🔒 सेलर का नाम और नंबर अनलॉक करने पर दिखेगा।</p>
+
+                            <div th:if="${!loggedIn}">
+                                <a class="btn btn-light" th:href="@{/login}">लॉगिन करके देखें</a>
+                                <a th:href="@{/register}">अकाउंट बनाइए</a>
+                            </div>
+
+                            <form th:if="${loggedIn and freeLeft > 0}" th:action="@{/unlock/animal/{id}(id=${a.id})}" method="post">
+                                <button type="submit" th:text="'मुफ़्त में देखें (' + ${freeLeft} + ' बचे)'">मुफ़्त में देखें</button>
+                            </form>
+
+							<div th:if="${loggedIn and freeLeft <= 0}">
+							    <div th:replace="~{fragments/pay-button :: payButton('animal', ${a.id})}"></div>
+							</div>
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="about" th:if="${a.description != null and !#strings.isEmpty(a.description)}">
-                <h3>इस जानवर के बारे में</h3>
-                <p th:text="${a.description}"></p>
             </div>
         </div>
     </section>
