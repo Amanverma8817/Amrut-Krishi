@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ट्रैक्टर और मशीनें - अमृत कृषि</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <section class="section">
+        <div class="container">
+            <h2>ट्रैक्टर और मशीनें</h2>
+
+            <p style="text-align:center">
+                <a class="btn btn-light" th:href="@{/machinery}">सभी</a>
+                <a class="btn btn-light" th:href="@{/machinery(category='ट्रैक्टर')}">🚜 ट्रैक्टर</a>
+                <a class="btn btn-light" th:href="@{/machinery(category='बोनी मशीन')}">बोनी मशीन</a>
+                <a class="btn btn-light" th:href="@{/machinery(category='बखर')}">बखर</a>
+                <a class="btn btn-light" th:href="@{/machinery(category='अन्य औज़ार')}">अन्य औज़ार</a>
+            </p>
+
+            <p th:if="${#lists.isEmpty(items)}" style="text-align:center">अभी कुछ नहीं जुड़ा है।</p>
+
+            <div class="cards">
+                <a class="card" th:each="m : ${items}" th:href="@{/machinery/{id}(id=${m.id})}">
+                    <img th:if="${m.imageUrl != null and !#strings.isEmpty(m.imageUrl)}" th:src="${m.imageUrl}" alt="फोटो" class="card-img">
+                    <div th:unless="${m.imageUrl != null and !#strings.isEmpty(m.imageUrl)}" class="icon"
+                         th:text="${m.category == 'ट्रैक्टर'} ? '🚜' : '⚙️'">🚜</div>
+                    <h3 th:text="${m.name}">नाम</h3>
+                    <p th:text="${m.brand} + ' ' + ${m.model}">कंपनी मॉडल</p>
+                    <p th:if="${m.hp != null}" th:text="${m.hp} + ' HP · ' + ${m.itemCondition}"></p>
+                    <p th:if="${m.hp == null}" th:text="${m.itemCondition}"></p>
+                    <p><b th:text="'₹ ' + ${#numbers.formatInteger(m.price, 3, 'COMMA')}">कीमत</b></p>
+                    <p th:text="${m.location}">जगह</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

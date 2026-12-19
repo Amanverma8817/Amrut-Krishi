@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="hi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>फसल जानकारी - अमृत कृषि</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <section class="section">
+        <div class="container">
+            <h2>फसल जानकारी</h2>
+
+            <p style="text-align:center">
+                <a class="btn btn-light" th:href="@{/crops}">सभी</a>
+                <a class="btn btn-light" th:href="@{/crops(season='खरीफ')}">खरीफ</a>
+                <a class="btn btn-light" th:href="@{/crops(season='रबी')}">रबी</a>
+                <a class="btn btn-light" th:href="@{/crops(season='जायद')}">जायद</a>
+            </p>
+
+            <p th:if="${#lists.isEmpty(crops)}" style="text-align:center">अभी कोई फसल नहीं जुड़ी है।</p>
+
+            <div class="cards">
+                <a class="card" th:each="c : ${crops}" th:href="@{/crops/{id}(id=${c.id})}">
+                    <img th:if="${c.imageUrl != null and !#strings.isEmpty(c.imageUrl)}" th:src="${c.imageUrl}" alt="फोटो" class="card-img">
+                    <div th:unless="${c.imageUrl != null and !#strings.isEmpty(c.imageUrl)}" class="icon">🌾</div>
+                    <h3 th:text="${c.name}">फसल</h3>
+                    <p th:text="${c.season}">मौसम</p>
+                    <p th:if="${c.sowingTime != null}" th:text="'बुवाई: ' + ${c.sowingTime}"></p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

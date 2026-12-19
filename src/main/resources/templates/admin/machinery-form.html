@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="hi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>मशीनरी जोड़ें - अमृत कृषि</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .form-box { max-width: 520px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #dfe7da; }
+        .form-box label { display: block; margin-top: 12px; font-weight: 600; }
+        .form-box input, .form-box select, .form-box textarea {
+            width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #ccc; border-radius: 8px; font: inherit;
+        }
+        .form-box button { margin-top: 16px; width: 100%; padding: 12px; border: 0; border-radius: 8px;
+            background: var(--green); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <section class="section">
+        <div class="container">
+            <h2 th:text="(${editing} ? 'एडिट करें: ' : 'नया जोड़ें: ') + (${tractor} ? 'ट्रैक्टर' : 'मशीन / औज़ार')">नया जोड़ें</h2>
+
+            <form class="form-box" th:action="@{/admin/machinery}" th:object="${machinery}" method="post" enctype="multipart/form-data">
+                <input type="hidden" th:field="*{id}">
+
+                <label>नाम</label>
+                <input type="text" th:field="*{name}" required placeholder="जैसे: महिंद्रा 575 DI">
+
+                <label>कैटेगरी</label>
+                <select th:field="*{category}">
+                    <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"></option>
+                </select>
+
+                <label>कंडीशन</label>
+                <select th:field="*{itemCondition}">
+                    <option value="नया">नया</option>
+                    <option value="पुराना">पुराना</option>
+                </select>
+
+                <label>कंपनी / ब्रांड</label>
+                <input type="text" th:field="*{brand}">
+
+                <label>मॉडल</label>
+                <input type="text" th:field="*{model}">
+
+                <label>साल (मॉडल का)</label>
+                <input type="number" th:field="*{year}">
+
+                <div th:if="${tractor}">
+                    <label>HP</label>
+                    <input type="number" th:field="*{hp}">
+
+                    <label>कितने घंटे चला</label>
+                    <input type="number" th:field="*{hoursUsed}">
+                </div>
+
+                <label>शुरुआती कीमत / MRP (₹)</label>
+                <input type="number" th:field="*{mrp}">
+
+                <label>अंतिम कीमत (₹) (डिस्काउंट के बाद)</label>
+                <input type="number" th:field="*{price}" required>
+
+                <label>जगह</label>
+                <input type="text" th:field="*{location}">
+
+                <label>फोटो (jpg / png)</label>
+                <input type="file" name="photo" accept="image/*">
+
+                <label>जानकारी</label>
+                <textarea rows="3" th:field="*{description}"></textarea>
+
+                <button type="submit" th:text="${editing} ? 'सेव करें' : 'जोड़ें'">जोड़ें</button>
+            </form>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

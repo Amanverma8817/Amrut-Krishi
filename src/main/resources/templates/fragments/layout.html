@@ -10,13 +10,18 @@
             <a th:href="@{/animals}">जानवर</a>
             <a th:href="@{/machinery}">मशीनरी</a>
             <a th:href="@{/crops}">फसल जानकारी</a>
-            <a th:href="@{/login}">लॉगिन</a>
+            <a th:if="${isAdmin}" th:href="@{/admin}">⚙️ एडमिन</a>
+            <a th:unless="${loggedIn}" th:href="@{/login}">लॉगिन</a>
+            <a th:unless="${loggedIn}" th:href="@{/register}">अकाउंट बनाइए</a>
+            <form th:if="${loggedIn}" th:action="@{/logout}" method="post" style="display:inline">
+                <button type="submit" style="background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:4px 0">लॉगआउट</button>
+            </form>
         </nav>
     </div>
 </header>
 
 <footer th:fragment="footer" class="site-footer">
-    <p>© अमृत कृषि</p>
+    <p>© अमृत कृषि · हम मध्यस्थ हैं, विक्रेता नहीं · <a th:href="@{/terms}" style="color:#f3e3b3">नियम और शर्तें</a></p>
 </footer>
 
 </body>

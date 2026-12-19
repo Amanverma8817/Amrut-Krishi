@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="hi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>एडमिन पैनल - अमृत कृषि</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <section class="section">
+        <div class="container">
+            <h2>एडमिन पैनल</h2>
+            <div class="cards">
+                <a class="card" th:href="@{/admin/animals}">
+                    <div class="icon">🐄</div>
+                    <h3>जानवर</h3>
+                    <p><b th:text="${animalCount}">0</b> जानवर · गाय, भैंस, बकरी</p>
+                </a>
+                <a class="card" th:href="@{/admin/tractors}">
+                    <div class="icon">🚜</div>
+                    <h3>ट्रैक्टर</h3>
+                    <p><b th:text="${tractorCount}">0</b> ट्रैक्टर · नए और पुराने</p>
+                </a>
+                <a class="card" th:href="@{/admin/implements}">
+                    <div class="icon">⚙️</div>
+                    <h3>बोनी मशीन और बखर</h3>
+                    <p><b th:text="${implementCount}">0</b> औज़ार</p>
+                </a>
+                <a class="card" th:href="@{/admin/crops}">
+                    <div class="icon">🌾</div>
+                    <h3>फसल जानकारी</h3>
+                    <p>फसल की जानकारी जोड़ें और बदलें</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

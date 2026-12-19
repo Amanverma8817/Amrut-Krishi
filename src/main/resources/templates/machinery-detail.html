@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="hi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>मशीन की जानकारी - अमृत कृषि</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .detail { display: grid; gap: 20px; grid-template-columns: 1fr; }
+        @media (min-width: 720px) { .detail { grid-template-columns: 1fr 1fr; } }
+        .detail .photo { background: #fff; border: 1px solid #dfe7da; border-radius: 12px; min-height: 260px;
+            display: flex; align-items: center; justify-content: center; font-size: 5rem; overflow: hidden; }
+        .detail .photo img { width: 100%; height: 100%; object-fit: cover; }
+        .detail .box { background: #fff; border: 1px solid #dfe7da; border-radius: 12px; padding: 20px; }
+        .price { font-size: 1.8rem; font-weight: 700; color: var(--green); }
+        .mrp { text-decoration: line-through; color: #888; margin-left: 8px; }
+        .off { display: inline-block; background: #fff3cd; color: #7a5b00; padding: 2px 10px; border-radius: 999px; font-weight: 600; }
+        .specs { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        .specs td { padding: 8px 4px; border-bottom: 1px solid #eee; }
+        .specs td:first-child { color: #555; width: 45%; }
+    </style>
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <section class="section">
+        <div class="container">
+            <p><a th:href="@{/machinery}">← सभी मशीनें</a></p>
+            <div class="detail">
+                <div class="photo">
+                    <img th:if="${m.imageUrl != null and !#strings.isEmpty(m.imageUrl)}" th:src="${m.imageUrl}" alt="फोटो">
+                    <span th:unless="${m.imageUrl != null and !#strings.isEmpty(m.imageUrl)}"
+                          th:text="${m.category == 'ट्रैक्टर'} ? '🚜' : '⚙️'">🚜</span>
+                </div>
+
+                <div class="box">
+                    <h2 style="text-align:left" th:text="${m.name}">नाम</h2>
+                    <div>
+                        <span class="price" th:text="'₹ ' + ${#numbers.formatInteger(m.price, 3, 'COMMA')}">कीमत</span>
+                        <span class="mrp" th:if="${m.discount != null}" th:text="'₹ ' + ${#numbers.formatInteger(m.mrp, 3, 'COMMA')}"></span>
+                    </div>
+                    <p th:if="${m.discount != null}">
+                        <span class="off" th:text="'₹ ' + ${#numbers.formatInteger(m.discount, 3, 'COMMA')} + ' की छूट'"></span>
+                    </p>
+
+                    <table class="specs">
+                        <tr><td>कैटेगरी</td><td th:text="${m.category}"></td></tr>
+                        <tr><td>कंडीशन</td><td th:text="${m.itemCondition}"></td></tr>
+                        <tr th:if="${m.brand != null and !#strings.isEmpty(m.brand)}"><td>कंपनी</td><td th:text="${m.brand}"></td></tr>
+                        <tr th:if="${m.model != null and !#strings.isEmpty(m.model)}"><td>मॉडल</td><td th:text="${m.model}"></td></tr>
+                        <tr th:if="${m.year != null}"><td>साल</td><td th:text="${m.year}"></td></tr>
+                        <tr th:if="${m.hp != null}"><td>HP</td><td th:text="${m.hp}"></td></tr>
+                        <tr th:if="${m.hoursUsed != null}"><td>चले हुए घंटे</td><td th:text="${m.hoursUsed} + ' घंटे'"></td></tr>
+                        <tr><td>जगह</td><td th:text="${m.location}"></td></tr>
+                    </table>
+
+                    <p th:if="${m.description != null and !#strings.isEmpty(m.description)}" th:text="${m.description}"></p>
+
+                    <p style="margin-top:16px"><b>सेलर का नंबर:</b> 🔒 बुकिंग के बाद दिखेगा</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

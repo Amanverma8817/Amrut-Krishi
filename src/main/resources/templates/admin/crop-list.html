@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>एडमिन - फसल - अमृत कृषि</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <section class="section">
+        <div class="container">
+            <h2>एडमिन पैनल</h2>
+
+            <div class="admin-tabs">
+                <a th:href="@{/admin/animals}">🐄 जानवर</a>
+                <a th:href="@{/admin/tractors}">🚜 ट्रैक्टर</a>
+                <a th:href="@{/admin/implements}">⚙️ बोनी मशीन / बखर</a>
+                <a class="active" th:href="@{/admin/crops}">🌾 फसल</a>
+            </div>
+
+            <p style="text-align:center"><a class="btn btn-light" th:href="@{/admin/crops/new}">+ नई फसल जोड़ें</a></p>
+
+            <p th:if="${#lists.isEmpty(crops)}" style="text-align:center">अभी कोई फसल नहीं है।</p>
+
+            <div class="tbl-wrap" th:unless="${#lists.isEmpty(crops)}">
+                <table class="tbl">
+                    <tr><th>फोटो</th><th>फसल</th><th>मौसम</th><th>बुवाई</th><th>कटाई</th><th>काम</th></tr>
+                    <tr th:each="c : ${crops}">
+                        <td>
+                            <img th:if="${c.imageUrl != null and !#strings.isEmpty(c.imageUrl)}" th:src="${c.imageUrl}" alt="">
+                            <div th:unless="${c.imageUrl != null and !#strings.isEmpty(c.imageUrl)}" class="thumb-icon">🌾</div>
+                        </td>
+                        <td><a th:href="@{/crops/{id}(id=${c.id})}" th:text="${c.name}"></a></td>
+                        <td th:text="${c.season}"></td>
+                        <td th:text="${c.sowingTime}"></td>
+                        <td th:text="${c.harvestTime}"></td>
+                        <td>
+                            <a class="b b-edit" th:href="@{/admin/crops/{id}/edit(id=${c.id})}">एडिट</a>
+                            <form th:action="@{/admin/crops/{id}/delete(id=${c.id})}" method="post"
+                                  onsubmit="return confirm('पक्का हटाना है? यह वापस नहीं आएगा।');">
+                                <button class="b b-del" type="submit">हटाएँ</button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>एडमिन - मशीनरी - अमृत कृषि</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <section class="section">
+        <div class="container">
+            <h2>एडमिन पैनल</h2>
+
+            <div class="admin-tabs">
+                <a th:href="@{/admin/animals}">🐄 जानवर</a>
+                <a th:href="@{/admin/tractors}" th:classappend="${tractor} ? 'active'">🚜 ट्रैक्टर</a>
+                <a th:href="@{/admin/implements}" th:classappend="${!tractor} ? 'active'">⚙️ बोनी मशीन / बखर</a>
+                <a th:href="@{/admin/crops}">🌾 फसल</a>
+            </div>
+
+            <p style="text-align:center">
+                <a class="btn btn-light" th:if="${tractor}" th:href="@{/admin/machinery/new(type='tractor')}">+ नया ट्रैक्टर जोड़ें</a>
+                <a class="btn btn-light" th:unless="${tractor}" th:href="@{/admin/machinery/new(type='implement')}">+ नई मशीन / औज़ार जोड़ें</a>
+            </p>
+
+            <p th:if="${#lists.isEmpty(items)}" style="text-align:center">अभी कुछ नहीं जुड़ा है।</p>
+
+            <div class="tbl-wrap" th:unless="${#lists.isEmpty(items)}">
+                <table class="tbl">
+                    <tr>
+                        <th>फोटो</th><th>नाम</th><th>कैटेगरी</th><th>कंडीशन</th>
+                        <th th:if="${tractor}">HP</th>
+                        <th>कीमत</th><th>स्थिति</th><th>काम</th>
+                    </tr>
+                    <tr th:each="m : ${items}" th:classappend="${m.sold} ? 'is-sold'">
+                        <td>
+                            <img th:if="${m.imageUrl != null and !#strings.isEmpty(m.imageUrl)}" th:src="${m.imageUrl}" alt="">
+                            <div th:unless="${m.imageUrl != null and !#strings.isEmpty(m.imageUrl)}" class="thumb-icon"
+                                 th:text="${tractor} ? '🚜' : '⚙️'">🚜</div>
+                        </td>
+                        <td th:text="${m.name}"></td>
+                        <td th:text="${m.category}"></td>
+                        <td th:text="${m.itemCondition}"></td>
+                        <td th:if="${tractor}" th:text="${m.hp}"></td>
+                        <td th:text="'₹ ' + ${#numbers.formatInteger(m.price, 3, 'COMMA')}"></td>
+                        <td>
+                            <span th:if="${m.sold}" class="tag-sold">बिक गया</span>
+                            <span th:unless="${m.sold}" class="tag-ok">उपलब्ध</span>
+                        </td>
+                        <td>
+                            <a class="b b-edit" th:href="@{/admin/machinery/{id}/edit(id=${m.id})}">एडिट</a>
+                            <form th:action="@{/admin/machinery/{id}/sold(id=${m.id})}" method="post">
+                                <button class="b b-sold" type="submit" th:text="${m.sold} ? 'वापस उपलब्ध' : 'बिक गया'"></button>
+                            </form>
+                            <form th:action="@{/admin/machinery/{id}/delete(id=${m.id})}" method="post"
+                                  onsubmit="return confirm('पक्का हटाना है? यह वापस नहीं आएगा।');">
+                                <button class="b b-del" type="submit">हटाएँ</button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

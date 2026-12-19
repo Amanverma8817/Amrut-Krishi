@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>फसल जोड़ें - अमृत कृषि</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .form-box { max-width: 520px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #dfe7da; }
+        .form-box label { display: block; margin-top: 12px; font-weight: 600; }
+        .form-box input, .form-box select, .form-box textarea {
+            width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #ccc; border-radius: 8px; font: inherit;
+        }
+        .form-box button { margin-top: 16px; width: 100%; padding: 12px; border: 0; border-radius: 8px;
+            background: var(--green); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <section class="section">
+        <div class="container">
+            <h2 th:text="${editing} ? 'फसल एडिट करें' : 'नई फसल जोड़ें'">नई फसल जोड़ें</h2>
+
+            <form class="form-box" th:action="@{/admin/crops}" th:object="${crop}" method="post" enctype="multipart/form-data">
+                <input type="hidden" th:field="*{id}">
+
+                <label>फसल का नाम</label>
+                <input type="text" th:field="*{name}" required placeholder="जैसे: गेहूँ">
+
+                <label>मौसम</label>
+                <select th:field="*{season}">
+                    <option value="खरीफ">खरीफ</option>
+                    <option value="रबी">रबी</option>
+                    <option value="जायद">जायद</option>
+                </select>
+
+                <label>बुवाई का समय</label>
+                <input type="text" th:field="*{sowingTime}" placeholder="जैसे: नवंबर के पहले से तीसरे सप्ताह तक">
+
+                <label>कटाई का समय</label>
+                <input type="text" th:field="*{harvestTime}" placeholder="जैसे: मार्च-अप्रैल">
+
+                <label>मिट्टी</label>
+                <input type="text" th:field="*{soil}">
+
+                <label>पानी / सिंचाई</label>
+                <input type="text" th:field="*{water}">
+
+                <label>बीज की मात्रा</label>
+                <input type="text" th:field="*{seedRate}" placeholder="जैसे: 40 किलो प्रति एकड़">
+
+                <label>उपज</label>
+                <input type="text" th:field="*{yieldInfo}">
+
+                <label>फोटो (jpg / png)</label>
+                <input type="file" name="photo" accept="image/*">
+
+                <label>देखभाल की सलाह</label>
+                <textarea rows="6" th:field="*{tips}"></textarea>
+
+                <button type="submit" th:text="${editing} ? 'सेव करें' : 'जोड़ें'">जोड़ें</button>
+            </form>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

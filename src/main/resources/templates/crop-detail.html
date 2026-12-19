@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>फसल की जानकारी - अमृत कृषि</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .detail { display: grid; gap: 20px; grid-template-columns: 1fr; }
+        @media (min-width: 720px) { .detail { grid-template-columns: 1fr 1fr; } }
+        .detail .photo { background: #fff; border: 1px solid #dfe7da; border-radius: 12px; min-height: 260px;
+            display: flex; align-items: center; justify-content: center; font-size: 5rem; overflow: hidden; }
+        .detail .photo img { width: 100%; height: 100%; object-fit: cover; }
+        .detail .box { background: #fff; border: 1px solid #dfe7da; border-radius: 12px; padding: 20px; }
+        .specs { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        .specs td { padding: 8px 4px; border-bottom: 1px solid #eee; }
+        .specs td:first-child { color: #555; width: 40%; }
+    </style>
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <section class="section">
+        <div class="container">
+            <p><a th:href="@{/crops}">← सभी फसलें</a></p>
+            <div class="detail">
+                <div class="photo">
+                    <img th:if="${c.imageUrl != null and !#strings.isEmpty(c.imageUrl)}" th:src="${c.imageUrl}" alt="फोटो">
+                    <span th:unless="${c.imageUrl != null and !#strings.isEmpty(c.imageUrl)}">🌾</span>
+                </div>
+
+                <div class="box">
+                    <h2 style="text-align:left" th:text="${c.name}">फसल</h2>
+                    <table class="specs">
+                        <tr th:if="${c.season != null}"><td>मौसम</td><td th:text="${c.season}"></td></tr>
+                        <tr th:if="${c.sowingTime != null and !#strings.isEmpty(c.sowingTime)}"><td>बुवाई का समय</td><td th:text="${c.sowingTime}"></td></tr>
+                        <tr th:if="${c.harvestTime != null and !#strings.isEmpty(c.harvestTime)}"><td>कटाई का समय</td><td th:text="${c.harvestTime}"></td></tr>
+                        <tr th:if="${c.soil != null and !#strings.isEmpty(c.soil)}"><td>मिट्टी</td><td th:text="${c.soil}"></td></tr>
+                        <tr th:if="${c.water != null and !#strings.isEmpty(c.water)}"><td>पानी / सिंचाई</td><td th:text="${c.water}"></td></tr>
+                        <tr th:if="${c.seedRate != null and !#strings.isEmpty(c.seedRate)}"><td>बीज की मात्रा</td><td th:text="${c.seedRate}"></td></tr>
+                        <tr th:if="${c.yieldInfo != null and !#strings.isEmpty(c.yieldInfo)}"><td>उपज</td><td th:text="${c.yieldInfo}"></td></tr>
+                    </table>
+                    <div th:if="${c.tips != null and !#strings.isEmpty(c.tips)}">
+                        <h3>देखभाल की सलाह</h3>
+                        <p style="white-space: pre-line" th:text="${c.tips}"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

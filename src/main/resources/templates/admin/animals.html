@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>एडमिन - जानवर - अमृत कृषि</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .stat { background: #fff; border: 1px solid #dfe7da; border-radius: 12px; padding: 14px; text-align: center; }
+        .stat b { display: block; font-size: 1.6rem; color: var(--green); }
+    </style>
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <section class="section">
+        <div class="container">
+            <h2>एडमिन पैनल</h2>
+
+            <div class="admin-tabs">
+                <a class="active" th:href="@{/admin/animals}">🐄 जानवर</a>
+                <a th:href="@{/admin/tractors}">🚜 ट्रैक्टर</a>
+                <a th:href="@{/admin/implements}">⚙️ बोनी मशीन / बखर</a>
+                <a th:href="@{/admin/crops}">🌾 फसल</a>
+            </div>
+
+            <div class="stats">
+                <div class="stat"><b th:text="${#lists.size(animals)}">0</b>कुल जानवर</div>
+                <div class="stat"><b th:text="${#lists.size(animals.?[!sold])}">0</b>उपलब्ध</div>
+                <div class="stat"><b th:text="${#lists.size(animals.?[sold])}">0</b>बिक गई</div>
+            </div>
+
+            <p style="text-align:center"><a class="btn btn-light" th:href="@{/admin/animals/new}">+ नया जानवर जोड़ें</a></p>
+
+            <p th:if="${#lists.isEmpty(animals)}" style="text-align:center">कोई जानवर नहीं है।</p>
+
+            <div class="tbl-wrap" th:unless="${#lists.isEmpty(animals)}">
+                <table class="tbl">
+                    <tr><th>फोटो</th><th>नाम</th><th>कैटेगरी</th><th>कीमत</th><th>स्थिति</th><th>काम</th></tr>
+                    <tr th:each="a : ${animals}" th:classappend="${a.sold} ? 'is-sold'">
+                        <td>
+                            <img th:if="${a.imageUrl != null and !#strings.isEmpty(a.imageUrl)}" th:src="${a.imageUrl}" alt="">
+                            <div th:unless="${a.imageUrl != null and !#strings.isEmpty(a.imageUrl)}" class="thumb-icon"
+                                 th:text="${a.category == 'गाय'} ? '🐄' : (${a.category == 'बकरी'} ? '🐐' : '🐃')">🐃</div>
+                        </td>
+                        <td><a th:href="@{/animals/{id}(id=${a.id})}" th:text="${a.name}"></a></td>
+                        <td th:text="${a.category}"></td>
+                        <td th:text="'₹ ' + ${#numbers.formatInteger(a.price, 3, 'COMMA')}"></td>
+                        <td>
+                            <span th:if="${a.sold}" class="tag-sold">बिक गई</span>
+                            <span th:unless="${a.sold}" class="tag-ok">उपलब्ध</span>
+                        </td>
+                        <td>
+                            <a class="b b-edit" th:href="@{/admin/animals/{id}/edit(id=${a.id})}">एडिट</a>
+                            <form th:action="@{/admin/animals/{id}/sold(id=${a.id})}" method="post">
+                                <button class="b b-sold" type="submit" th:text="${a.sold} ? 'वापस उपलब्ध' : 'बिक गई'"></button>
+                            </form>
+                            <form th:action="@{/admin/animals/{id}/delete(id=${a.id})}" method="post"
+                                  onsubmit="return confirm('पक्का हटाना है? यह वापस नहीं आएगा।');">
+                                <button class="b b-del" type="submit">हटाएँ</button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

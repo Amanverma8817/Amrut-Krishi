@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>अकाउंट बनाइए - अमृत कृषि</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .form-box { max-width: 420px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #dfe7da; }
+        .form-box label { display: block; margin-top: 12px; font-weight: 600; }
+        .form-box input[type=text], .form-box input[type=email], .form-box input[type=password], .form-box input[type=tel] {
+            width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #ccc; border-radius: 8px; font: inherit; }
+        .form-box button { margin-top: 16px; width: 100%; padding: 12px; border: 0; border-radius: 8px;
+            background: var(--green); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
+        .msg-err { background: #fde8e8; color: #c62828; padding: 8px 12px; border-radius: 8px; margin-bottom: 8px; }
+        .agree { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; font-weight: 400 !important; }
+    </style>
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <section class="section">
+        <div class="container">
+            <h2>अकाउंट बनाइए</h2>
+            <form class="form-box" th:action="@{/register}" method="post">
+                <div class="msg-err" th:if="${error}" th:text="${error}"></div>
+
+                <label>आपका नाम</label>
+                <input type="text" name="name" th:value="${fName}" required maxlength="80">
+
+                <label>मोबाइल नंबर (10 अंक)</label>
+                <input type="tel" name="phone" th:value="${fPhone}" required pattern="\d{10}" maxlength="10">
+
+                <label>ईमेल</label>
+                <input type="email" name="username" th:value="${fEmail}" required maxlength="120">
+
+                <label>पासवर्ड (कम से कम 8 अक्षर)</label>
+                <input type="password" name="password" required minlength="8" maxlength="72">
+
+                <label class="agree">
+                    <input type="checkbox" name="agree" value="yes" required>
+                    <span>मैंने <a th:href="@{/terms}" target="_blank">नियम और शर्तें</a> पढ़ ली हैं और मानता/मानती हूँ।</span>
+                </label>
+
+                <button type="submit">अकाउंट बनाइए</button>
+                <p style="text-align:center">पहले से अकाउंट है? <a th:href="@{/login}">लॉगिन कीजिए</a></p>
+            </form>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

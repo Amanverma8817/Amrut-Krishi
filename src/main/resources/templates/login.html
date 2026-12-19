@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>लॉगिन - अमृत कृषि</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .form-box { max-width: 400px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #dfe7da; }
+        .form-box label { display: block; margin-top: 12px; font-weight: 600; }
+        .form-box input { width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #ccc; border-radius: 8px; font: inherit; }
+        .form-box button { margin-top: 16px; width: 100%; padding: 12px; border: 0; border-radius: 8px;
+            background: var(--green); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
+        .msg-err { background: #fde8e8; color: #c62828; padding: 8px 12px; border-radius: 8px; margin-bottom: 8px; }
+        .msg-ok { background: #e8f5e9; color: #2e7d32; padding: 8px 12px; border-radius: 8px; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: header}"></div>
+
+    <section class="section">
+        <div class="container">
+            <h2>लॉगिन</h2>
+            <form class="form-box" th:action="@{/login}" method="post">
+                <div class="msg-err" th:if="${param.error}">ईमेल या पासवर्ड गलत है।</div>
+                <div class="msg-ok" th:if="${param.logout}">आप लॉग आउट हो गए।</div>
+                <div class="msg-ok" th:if="${param.registered}">अकाउंट बन गया। अब लॉगिन कीजिए।</div>
+
+                <label>ईमेल / यूज़रनेम</label>
+                <input type="text" name="username" required autofocus>
+
+                <label>पासवर्ड</label>
+                <input type="password" name="password" required>
+
+                <button type="submit">लॉगिन</button>
+                <p style="text-align:center">नए हैं? <a th:href="@{/register}">अकाउंट बनाइए</a></p>
+            </form>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

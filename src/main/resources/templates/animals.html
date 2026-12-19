@@ -25,13 +25,13 @@
             </p>
 
             <div class="cards">
-                <div class="card" th:each="a : ${animals}">
+                <a class="card" th:each="a : ${animals}" th:href="@{/animals/{id}(id=${a.id})}">
                     <div class="icon">🐃</div>
                     <h3 th:text="${a.name}">नाम</h3>
                     <p th:text="${a.breed}">नस्ल</p>
                     <p><b th:text="'₹ ' + ${#numbers.formatInteger(a.price, 3, 'COMMA')}">कीमत</b></p>
                     <p th:text="${a.location}">जगह</p>
-                </div>
+                </a>
             </div>
         </div>
     </section>

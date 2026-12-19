@@ -29,9 +29,9 @@
                 <a class="chip" th:href="@{/animals(category='भैंस')}">🐃 भैंस</a>
                 <a class="chip" th:href="@{/animals(category='गाय')}">🐄 गाय</a>
                 <a class="chip" th:href="@{/animals(category='बकरी')}">🐐 बकरी</a>
-                <a class="chip" th:href="@{/machinery}">🚜 ट्रैक्टर</a>
-                <a class="chip" th:href="@{/machinery}">⚙️ बोनी मशीन</a>
-                <a class="chip" th:href="@{/machinery}">🛠️ बखर</a>
+                <a class="chip" th:href="@{/machinery(category='ट्रैक्टर')}">🚜 ट्रैक्टर</a>
+                <a class="chip" th:href="@{/machinery(category='बोनी मशीन')}">⚙️ बोनी मशीन</a>
+                <a class="chip" th:href="@{/machinery(category='बखर')}">🛠️ बखर</a>
             </div>
         </div>
     </section>
@@ -56,6 +56,23 @@
                     <p>बुवाई से कटाई तक की सलाह</p>
                 </a>
             </div>
+        </div>
+    </section>
+
+    <section class="section" th:if="${!#lists.isEmpty(tractors)}">
+        <div class="container">
+            <h2>ट्रैक्टर</h2>
+            <div class="cards">
+                <a class="card" th:each="m : ${tractors}" th:href="@{/machinery/{id}(id=${m.id})}">
+                    <img th:if="${m.imageUrl != null and !#strings.isEmpty(m.imageUrl)}" th:src="${m.imageUrl}" alt="फोटो" class="card-img">
+                    <div th:unless="${m.imageUrl != null and !#strings.isEmpty(m.imageUrl)}" class="icon">🚜</div>
+                    <h3 th:text="${m.name}">नाम</h3>
+                    <p th:text="${m.brand} + ' ' + ${m.model}"></p>
+                    <p th:if="${m.hp != null}" th:text="${m.hp} + ' HP · ' + ${m.itemCondition}"></p>
+                    <p><b th:text="'₹ ' + ${#numbers.formatInteger(m.price, 3, 'COMMA')}">कीमत</b></p>
+                </a>
+            </div>
+            <p style="text-align:center"><a class="btn btn-light" th:href="@{/machinery}">सारे ट्रैक्टर और मशीनें देखें</a></p>
         </div>
     </section>
 
@@ -84,12 +101,11 @@
 
     <section class="contact">
         <h2>कुछ पूछना है?</h2>
-        <p>कॉल करें: <a href="tel:+918770621749">+91 7974112923</a></p>
+        <p>कॉल करें: <a href="tel:+91 8770621749">+91 8770621749</a></p>
     </section>
 
-    <a class="whatsapp" href="https://wa.me/918770621749" target="_blank">💬 व्हाट्सऐप</a>
+    <a class="whatsapp" href="https://wa.me/91XXXXXXXXXX" target="_blank">💬 व्हाट्सऐप</a>
 
     <div th:replace="~{fragments/layout :: footer}"></div>
 </body>
 </html>
-
