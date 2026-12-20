@@ -142,3 +142,11 @@ body {
     .admin-tabs a { padding: 8px 12px; font-size: .9rem; }
     .card-img { height: 150px; }
 }
+
+.logo-img {
+    height: 80px;
+    width: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+}
